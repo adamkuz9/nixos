@@ -6,23 +6,23 @@
 }:
 with lib; let
   cfg = config.modules.dotnet;
+  dotnet-combined = with pkgs.dotnetCorePackages;
+    combinePackages [
+      sdk_10_0
+      sdk_9_0
+    ];
 in {
   options = {
     modules.dotnet.enable = mkEnableOption "dotnet";
   };
 
   config = mkIf (cfg.enable) {
-    environment.systemPackages = with pkgs; [
-        dotnet-sdk_9
-        dotnet-runtime_9
-        dotnet-aspnetcore_9
-        dotnet-sdk_10
-        dotnet-runtime_10
-        dotnet-aspnetcore_10
+    environment.systemPackages = [
+      dotnet-combined
     ];
 
     environment.sessionVariables = {
-      DOTNET_ROOT = "/run/current-system/sw/share/dotnet";
+      DOTNET_ROOT = "${dotnet-combined}/share/dotnet";
     };
   };
 }
