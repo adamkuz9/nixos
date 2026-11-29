@@ -26,7 +26,7 @@
       python.enable = true;
       zsh.enable = true;
       zoxide.enable = true;
-      mullvad.enable = true;
+      mullvad.enable = false;
       copilot.enable = true;
       dotnet.enable = true;
       stremio.enable = true;
@@ -34,6 +34,7 @@
       typst.enable = true;
       latex.enable = true;
       power.enable = true;
+      antigravity-cli.enable = true;
     };
   };
 }

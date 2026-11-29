@@ -18,10 +18,6 @@ in {
       desktopManager.gnome.enable = true;
       displayManager.gdm.enable = true;
     };
-    services.desktopManager.gnome.extraGSettingsOverrides = ''
-      [org.gnome.mutter]
-      experimental-features=['scale-monitor-framebuffer', 'xwayland-native-scaling']
-    '';
 
     environment.systemPackages = with pkgs; [
       gnome-tweaks
@@ -55,7 +51,6 @@ in {
       gnome-logs
       gnome-maps
       gnome-music
-      gnome-photos
       gnome-screenshot
       # gnome-system-monitor
       gnome-weather

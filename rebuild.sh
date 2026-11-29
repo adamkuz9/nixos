@@ -83,12 +83,11 @@ else
     REBUILD="nixos-rebuild switch"
 fi
 
+REBUILD_EXIT_STATUS=0
 if $VERBOSE; then
-    sudo $REBUILD --upgrade --flake "$CONFIG_DIR#$TARGET" --accept-flake-config 2>&1 | tee "$NIXOS_LOG_FILE"
-    REBUILD_EXIT_STATUS=${PIPESTATUS[0]}
+    sudo $REBUILD --flake "$CONFIG_DIR#$TARGET" --accept-flake-config 2>&1 | tee "$NIXOS_LOG_FILE" || REBUILD_EXIT_STATUS=${PIPESTATUS[0]}
 else
-    sudo $REBUILD --upgrade --flake "$CONFIG_DIR#$TARGET" --accept-flake-config &> "$NIXOS_LOG_FILE"
-    REBUILD_EXIT_STATUS=$?
+    sudo $REBUILD --flake "$CONFIG_DIR#$TARGET" --accept-flake-config &> "$NIXOS_LOG_FILE" || REBUILD_EXIT_STATUS=$?
 fi
 
 if [ $REBUILD_EXIT_STATUS -ne 0 ]; then

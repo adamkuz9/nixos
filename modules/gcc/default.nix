@@ -41,7 +41,6 @@ in {
         qt6.qtshadertools
         qt6.qttools
         qt6.qtwayland
-        pkgs.jetbrains.clion
       ];
     };
   };
