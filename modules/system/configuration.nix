@@ -60,6 +60,9 @@
   # Configure console keymap
   console.keyMap = "dk-latin1";
 
+  networking.networkmanager.enable = true;
+  zramSwap.enable = true;
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;

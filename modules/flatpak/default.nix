@@ -20,7 +20,7 @@ in {
     services.flatpak = {
       enable = true;
       update = {
-        onActivation = true;
+        onActivation = false;
         auto = {
           enable = true;
           onCalendar = "weekly";
