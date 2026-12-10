@@ -15,7 +15,7 @@
     ./packages.nix
   ];
 
-  time.timeZone = "Asia/Tokyo";
+  time.timeZone = "Europe/Copenhagen";
 
   i18n.defaultLocale = "en_GB.UTF-8";
 
