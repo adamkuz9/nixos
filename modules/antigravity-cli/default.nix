@@ -12,7 +12,6 @@ in {
   };
 
   config = mkIf cfg.enable {
-    nixpkgs.config.allowUnfree = true;
     environment.systemPackages = with pkgs; [
       antigravity-cli
     ];

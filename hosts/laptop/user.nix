@@ -8,6 +8,7 @@
   ];
 
   config = {
+    networking.hostName = "nixos";
     environment.systemPackages = with pkgs; [
       brightnessctl
     ];
@@ -27,7 +28,7 @@
       zsh.enable = true;
       zoxide.enable = true;
       mullvad.enable = false;
-      copilot.enable = true;
+      copilot-cli.enable = true;
       dotnet.enable = true;
       stremio.enable = true;
       obsidian.enable = true;

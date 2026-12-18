@@ -51,7 +51,6 @@ in {
       gnome-logs
       gnome-maps
       gnome-music
-      gnome-screenshot
       # gnome-system-monitor
       gnome-weather
       gnome-disk-utility

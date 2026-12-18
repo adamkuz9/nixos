@@ -4,7 +4,6 @@ set -euo pipefail
 CONFIG_DIR="$HOME/.config/nixos"
 NIXOS_LOG_FILE="$CONFIG_DIR/rebuild.log"
 
-TARGET="$1"
 UPDATE_FLAKES=false
 VERBOSE=false
 PUSH=true
@@ -14,17 +13,18 @@ Help()
 {
     echo "NixOS rebuild script."
     echo
-    echo "Syntax: $0 <target> [-u] [-v] [-b] [--no-push]"
+    echo "Syntax: $0 [target] [-u] [-v] [-b] [--no-push] [-h|--help]"
+    echo "target:       Flake nixosConfigurations target (default: laptop)."
     echo "options:"
-    echo "u             Update flakes: updates the flakes in nix configuration."
-    echo "v             Verbose output: show build logs in the terminal."
-    echo "-b            Boot: Use 'nixos-rebuild boot' instead of 'nixos-rebuild switch'."
-    echo "--no-push     No Push: Do not push changes to the repository."
+    echo "  -u          Update flakes: updates the flakes in nix configuration."
+    echo "  -v          Verbose output: show build logs in the terminal."
+    echo "  -b          Boot: Use 'nixos-rebuild boot' instead of 'nixos-rebuild switch'."
+    echo "  --no-push   No Push: Do not push changes to the repository."
+    echo "  -h, --help  Show this help message."
     echo
 }
 
-TEMP=$(getopt -o uvb --long no-push -n "$0" -- "$@")
-if [ $? != 0 ]; then
+if ! TEMP=$(getopt -o uvbh --long no-push,help -n "$0" -- "$@"); then
     echo "Error in arguments" >&2
     Help
     exit 1
@@ -49,6 +49,10 @@ while true; do
       PUSH=false
       shift
       ;;
+    -h|--help)
+      Help
+      exit 0
+      ;;
     --)
       shift
       break
@@ -60,13 +64,13 @@ while true; do
   esac
 done
 
+TARGET="${1:-laptop}"
+
 pushd "$CONFIG_DIR" > /dev/null
 
-git stash push -u -m "Auto-stash before rebase"
-git pull --rebase
-git stash pop || true
+git pull --rebase --autostash
 
-git diff -U0 --color=always *.nix || true
+git diff -U0 --color=always -- '*.nix' || true
 
 git ls-files --others --exclude-standard | xargs -r git add
 
@@ -101,7 +105,7 @@ else
     echo "Rebuild successful!"
 fi
 
-if ! git diff --quiet; then
+if ! git diff --quiet || ! git diff --cached --quiet; then
     gen=$(nixos-rebuild list-generations | awk '/Generation/{getline; print $1}')
     git commit -am "NixOS Generation: $TARGET $gen"
     if [ "$PUSH" = true ]; then
@@ -112,7 +116,7 @@ if ! git diff --quiet; then
     fi
 else
     echo "No new changes to commit."
-    if git rev-list --quiet HEAD@{upstream}..HEAD; then
+    if [ "$(git rev-list --count HEAD@{upstream}..HEAD 2>/dev/null || echo 0)" -gt 0 ]; then
         if [ "$PUSH" = true ]; then
             git push
             echo "Unpushed commits pushed!"

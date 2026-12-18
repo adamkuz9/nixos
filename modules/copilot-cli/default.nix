@@ -5,15 +5,15 @@
   ...
 }:
 with lib; let
-  copilot = config.modules.copilot;
+  cfg = config.modules.copilot-cli;
 in {
   options = {
-    modules.copilot.enable = mkEnableOption "copilot";
+    modules.copilot-cli.enable = mkEnableOption "copilot-cli";
   };
 
-  config = mkIf (copilot.enable) {
+  config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-        github-copilot-cli
+      github-copilot-cli
     ];
   };
 }

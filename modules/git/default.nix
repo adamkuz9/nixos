@@ -29,7 +29,7 @@ in {
           pull.default = "current";
           rebase.autoStash = true;
           rebase.missingCommitsCheck = "warn";
-          log.abrrevCommit = true;
+          log.abbrevCommit = true;
           log.graphColors = "blue,yellow,cyan,magenta,green,red";
           core.compression = 9;
           core.whitespace = "error";
@@ -54,7 +54,7 @@ in {
               HEAD = "red";
               branch = "blue";
               tag = "yellow";
-              remoteBrach = "magenta";
+              remoteBranch = "magenta";
             };
             branch = {
               current = "magenta";

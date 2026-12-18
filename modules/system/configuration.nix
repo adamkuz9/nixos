@@ -4,10 +4,18 @@
   inputs,
   ...
 }: {
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    trusted-users = [
+      "root"
+      "adam"
+    ];
+  };
+
+  nixpkgs.config.allowUnfree = true;
 
   imports = [
     ./gc.nix

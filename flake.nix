@@ -23,8 +23,10 @@
           home-manager.nixosModules.home-manager
           {
             system.stateVersion = "25.11";
-            networking.hostName = "nixos";
+            networking.hostName = nixpkgs.lib.mkDefault hostname;
             home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
               extraSpecialArgs = {inherit inputs;};
               users.${user}.home = {
                 username = "${user}";
